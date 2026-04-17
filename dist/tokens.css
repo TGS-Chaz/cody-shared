@@ -1,0 +1,31 @@
+/* Cody design tokens — shared across CRM, Intel, Grow */
+/* Import in each repo's index.css via:  @import "cody-shared/tokens.css"; */
+
+:root {
+  --cody-primary: 168 100% 36%;
+  --cody-primary-dark: 168 100% 42%;
+  --cody-cta: 16 100% 60%;
+
+  --cody-background: 222 35% 6%;
+  --cody-background-elevated: 222 30% 9%;
+  --cody-card: 222 25% 11%;
+
+  --cody-foreground: 0 0% 98%;
+  --cody-muted: 0 0% 63%;
+  --cody-subtle: 0 0% 45%;
+
+  --cody-success: 142 76% 45%;
+  --cody-warning: 38 92% 50%;
+  --cody-destructive: 0 72% 51%;
+  --cody-info: 199 89% 48%;
+
+  --cody-radius-sm: 0.25rem;
+  --cody-radius-md: 0.5rem;
+  --cody-radius-lg: 0.75rem;
+  --cody-radius-xl: 1rem;
+
+  --cody-shadow-premium: 0 4px 24px -4px hsl(0 0% 0% / 0.15);
+  --cody-shadow-premium-lg: 0 12px 48px -8px hsl(0 0% 0% / 0.25);
+  --cody-shadow-teal-glow: 0 0 24px hsl(168 100% 36% / 0.3);
+  --cody-shadow-orange-glow: 0 0 24px hsl(16 100% 60% / 0.3);
+}
