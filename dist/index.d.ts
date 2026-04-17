@@ -41,4 +41,39 @@ declare function ProductSwitcher({ currentProduct, products, onSelect, className
  */
 declare const CODY_PRODUCTS: ProductInfo[];
 
-export { CODY_PRODUCTS, Product, type ProductInfo, ProductSwitcher, type ProductSwitcherProps };
+interface AmbientBriefResponse {
+    /** The prose text to display. Must be ≥ minBriefLength or the panel hides. */
+    brief: string;
+    /** Whether this response came from a cache hit. Drives soft-revalidate behavior. */
+    cached?: boolean;
+    /** ISO timestamp used for the "Updated N min ago" meta line. */
+    generated_at?: string;
+    /** Extra fields are allowed and ignored by the primitive. */
+    [key: string]: unknown;
+}
+type AmbientBriefVariant = 'standard' | 'hero';
+interface AmbientBriefPanelProps {
+    /** Stable identifier used as React key / effect dependency. */
+    entityKey: string;
+    /** Async fetcher. Called on mount and on refresh. Return null to hide. */
+    fetchBrief: (forceRefresh: boolean) => Promise<AmbientBriefResponse | null>;
+    /** Optional pre-flight. If false, the panel stays hidden and fetchBrief is not called. */
+    shouldRender?: () => boolean | Promise<boolean>;
+    /** Visual variant. Default 'standard'. */
+    variant?: AmbientBriefVariant;
+    /** Meta-row subtitle after the Cody mark. Default 'Cody' for standard, 'Cody · Today' for hero. */
+    subtitle?: string;
+    /** Meta-row verb before the timestamp. Default 'Updated' for standard, 'Generated' for hero. */
+    metaLabel?: string;
+    /** Minimum brief length to display. Default 40. */
+    minBriefLength?: number;
+    /** Background-refresh threshold in minutes for cached responses. 0 disables. Default 30 (standard), 0 (hero). */
+    softRevalidateAfterMinutes?: number;
+    /** URL for the Cody icon image. Each consumer app passes its own brand asset. */
+    iconSrc: string;
+    /** Optional className on the outer card. */
+    className?: string;
+}
+declare function AmbientBriefPanel({ entityKey, fetchBrief, shouldRender, variant, subtitle, metaLabel, minBriefLength, softRevalidateAfterMinutes, iconSrc, className, }: AmbientBriefPanelProps): react_jsx_runtime.JSX.Element | null;
+
+export { AmbientBriefPanel, type AmbientBriefPanelProps, type AmbientBriefResponse, type AmbientBriefVariant, CODY_PRODUCTS, Product, type ProductInfo, ProductSwitcher, type ProductSwitcherProps };

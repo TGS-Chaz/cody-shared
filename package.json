@@ -1,6 +1,6 @@
 {
   "name": "cody-shared",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Shared code across Cody CRM, Intel, Grow",
   "type": "module",
   "main": "./dist/index.js",
@@ -37,16 +37,22 @@
     "@supabase/supabase-js": "^2.39.0",
     "@types/node": "^20.11.0",
     "@types/react": "^18.2.0",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.462.0",
     "react": "^18.2.0",
     "tsup": "^8.0.2",
     "typescript": "^5.3.3"
   },
   "peerDependencies": {
     "@supabase/supabase-js": "^2.39.0",
+    "framer-motion": "^11.0.0 || ^12.0.0",
+    "lucide-react": "^0.300.0 || ^0.400.0 || ^0.462.0",
     "react": "^18.0.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
     "@supabase/supabase-js": { "optional": true },
+    "framer-motion": { "optional": true },
+    "lucide-react": { "optional": true },
     "react": { "optional": true }
   }
 }
