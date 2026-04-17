@@ -20,6 +20,14 @@ export interface ProductSwitcherProps {
   onSelect?: (product: ProductInfo) => void;
   /** Optional className for the trigger button (for positioning in each app's nav). */
   className?: string;
+  /**
+   * Where the dropdown panel anchors relative to the trigger button.
+   * - 'right': dropdown's right edge aligns with trigger's right edge (extends leftward). Default.
+   *            Correct when the trigger is near the right edge of the viewport.
+   * - 'left':  dropdown's left edge aligns with trigger's left edge (extends rightward).
+   *            Correct when the trigger is near the left edge of the viewport (e.g., sidebar).
+   */
+  alignment?: 'left' | 'right';
 }
 
 export function ProductSwitcher({
@@ -27,6 +35,7 @@ export function ProductSwitcher({
   products,
   onSelect,
   className = '',
+  alignment = 'right',
 }: ProductSwitcherProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -116,7 +125,7 @@ export function ProductSwitcher({
           style={{
             position: 'absolute',
             top: 'calc(100% + 8px)',
-            right: 0,
+            ...(alignment === 'right' ? { right: 0 } : { left: 0 }),
             width: 320,
             maxHeight: '80vh',
             overflow: 'auto',

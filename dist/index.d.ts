@@ -23,8 +23,16 @@ interface ProductSwitcherProps {
     onSelect?: (product: ProductInfo) => void;
     /** Optional className for the trigger button (for positioning in each app's nav). */
     className?: string;
+    /**
+     * Where the dropdown panel anchors relative to the trigger button.
+     * - 'right': dropdown's right edge aligns with trigger's right edge (extends leftward). Default.
+     *            Correct when the trigger is near the right edge of the viewport.
+     * - 'left':  dropdown's left edge aligns with trigger's left edge (extends rightward).
+     *            Correct when the trigger is near the left edge of the viewport (e.g., sidebar).
+     */
+    alignment?: 'left' | 'right';
 }
-declare function ProductSwitcher({ currentProduct, products, onSelect, className, }: ProductSwitcherProps): react_jsx_runtime.JSX.Element;
+declare function ProductSwitcher({ currentProduct, products, onSelect, className, alignment, }: ProductSwitcherProps): react_jsx_runtime.JSX.Element;
 
 /**
  * Default Cody product registry. Consumer apps import this and pass it to

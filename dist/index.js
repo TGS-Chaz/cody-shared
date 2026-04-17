@@ -13,7 +13,8 @@ function ProductSwitcher({
   currentProduct,
   products,
   onSelect,
-  className = ""
+  className = "",
+  alignment = "right"
 }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -99,7 +100,7 @@ function ProductSwitcher({
             style: {
               position: "absolute",
               top: "calc(100% + 8px)",
-              right: 0,
+              ...alignment === "right" ? { right: 0 } : { left: 0 },
               width: 320,
               maxHeight: "80vh",
               overflow: "auto",
