@@ -1,6 +1,6 @@
 {
   "name": "cody-shared",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared code across Cody CRM, Intel, Grow",
   "type": "module",
   "main": "./dist/index.js",
@@ -36,6 +36,8 @@
   "devDependencies": {
     "@supabase/supabase-js": "^2.39.0",
     "@types/node": "^20.11.0",
+    "@types/react": "^18.2.0",
+    "react": "^18.2.0",
     "tsup": "^8.0.2",
     "typescript": "^5.3.3"
   },
